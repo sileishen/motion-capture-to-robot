@@ -897,6 +897,193 @@ img {
   line-height: 1.5;
 }
 
+.demo-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.75fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.demo-feature-media {
+  min-height: 430px;
+  padding: 14px;
+  background: linear-gradient(145deg, #dcecff, #f5faff);
+}
+
+.demo-feature-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 402px;
+  border-radius: 20px;
+  background: #061933;
+  object-fit: cover;
+}
+
+.demo-feature-copy {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  padding: 38px 34px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(34, 142, 255, 0.12), transparent 18rem),
+    #fff;
+}
+
+.demo-label {
+  color: var(--blue);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.demo-feature-copy h3 {
+  margin: 13px 0 15px;
+  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.demo-feature-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.demo-path {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-path li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 720;
+}
+
+.demo-path li span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--blue-deep);
+  background: var(--surface-blue);
+  font-size: 0.67rem;
+  font-weight: 850;
+}
+
+.demo-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.demo-pair {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(165deg, #fff, #f7faff);
+  box-shadow: var(--shadow-sm);
+}
+
+.demo-pair-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.demo-pair-head span {
+  color: var(--blue);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.demo-pair-head h3 {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+}
+
+.pair-play {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #c7daf7;
+  border-radius: 999px;
+  color: var(--blue-deep);
+  background: #fff;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 760;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.pair-play:hover {
+  transform: translateY(-1px);
+  border-color: #8cbcff;
+  background: var(--surface-blue);
+}
+
+.pair-play:focus-visible {
+  outline: 3px solid rgba(24, 119, 242, 0.2);
+  outline-offset: 2px;
+}
+
+.demo-prompt {
+  min-height: 66px;
+  margin: 16px 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.video-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.video-compare figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d6e3f6;
+  border-radius: 15px;
+  background: #071a36;
+}
+
+.video-compare video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #071a36;
+  object-fit: contain;
+}
+
+.video-compare figcaption {
+  padding: 9px 8px;
+  color: #dfeaff;
+  background: #0b2349;
+  font-size: 0.7rem;
+  font-weight: 720;
+  text-align: center;
+}
+
 .module-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -1493,6 +1680,22 @@ img {
     gap: 18px;
   }
 
+  .demo-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-feature-copy {
+    padding: 30px;
+  }
+
+  .demo-pair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-prompt {
+    min-height: 0;
+  }
+
   .module-card.wide,
   .module-card.medium,
   .module-card.half,
@@ -1569,6 +1772,37 @@ img {
 
   .module-card.deployment-card .module-media {
     height: 330px;
+  }
+
+  .demo-feature-media {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .demo-feature-media video {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+  }
+
+  .demo-feature-copy {
+    padding: 26px 22px;
+  }
+
+  .demo-pair {
+    padding: 18px;
+  }
+
+  .demo-pair-head {
+    align-items: flex-start;
+  }
+
+  .video-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .video-compare video {
+    aspect-ratio: 1 / 1;
   }
 
   .robot-card .module-media img {

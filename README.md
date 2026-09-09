@@ -10,5 +10,6 @@ RoleMotion Pipeline 项目主页，展示从 data acquisition 到 Unitree G1 dep
 - `style.css`：视觉样式与响应式布局
 - `script.js`：导航、图片预览与 Technical Details 交互
 - `assets/`：项目图片与 teaser
+- `assets/demo/`：Actor / Simulation / Unitree G1 对照视频，以及 SMPL-H 与真机动作 Demo
 
 The site is published with GitHub Pages from the `main` branch.

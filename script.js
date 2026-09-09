@@ -130,6 +130,29 @@
     button.addEventListener('click', () => openModuleDetails(button.dataset.moduleDetail));
   });
 
+  const demoPairs = [...document.querySelectorAll('[data-demo-pair]')];
+  const demoPairVideos = demoPairs.flatMap((pair) => [...pair.querySelectorAll('video')]);
+
+  demoPairs.forEach((pair) => {
+    const button = pair.querySelector('.pair-play');
+    const videos = [...pair.querySelectorAll('video')];
+
+    button?.addEventListener('click', () => {
+      demoPairVideos.forEach((video) => {
+        video.pause();
+        video.currentTime = 0;
+      });
+
+      demoPairs.forEach((item) => {
+        const itemButton = item.querySelector('.pair-play');
+        if (itemButton) itemButton.textContent = '▶ 同步播放';
+      });
+
+      videos.forEach((video) => video.play().catch(() => {}));
+      button.textContent = '↻ 重新播放';
+    });
+  });
+
   detailDialogClose?.addEventListener('click', () => detailDialog.close());
   detailDialog?.addEventListener('click', (event) => {
     const bounds = detailDialog.getBoundingClientRect();

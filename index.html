@@ -22,6 +22,7 @@
         <a class="active" href="#home">首页 Home</a>
         <a href="#overview">概览 Overview</a>
         <a href="#pipeline">路线 Dataflow</a>
+        <a href="#demo">演示 Demo</a>
         <a href="#modules">模块 Modules</a>
       </nav>
 
@@ -53,7 +54,7 @@
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#pipeline">查看路线分支 <span aria-hidden="true">→</span></a>
-              <a class="button button-secondary" href="#modules">浏览核心模块</a>
+              <a class="button button-secondary" href="#demo">查看动作演示</a>
             </div>
           </div>
         </div>
@@ -73,8 +74,8 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <div class="section-kicker">Project Overview</div>
-            <h2 class="section-title" id="overview-title">四层协作架构<br /><span>Shared Motion, Branching Paths</span></h2>
+            <div class="section-kicker">System Overview</div>
+            <h2 class="section-title" id="overview-title">系统组成</h2>
           </div>
           <p class="section-desc">
             整体系统以统一动作表示为共享接口，但并非单一线性流程：Processing 后的数据可进入
@@ -112,7 +113,7 @@
         <div class="section-head" data-reveal>
           <div>
             <div class="section-kicker">Motion Dataflow</div>
-            <h2 class="section-title" id="pipeline-title">八个协作节点<br /><span>From Data Acquisition to Deployment</span></h2>
+            <h2 class="section-title" id="pipeline-title">数据流与任务分支</h2>
           </div>
           <p class="section-desc">
             Capture、Data Check、UE5 Retarget 与 Processing 形成共享数据基础。随后路线分叉：
@@ -142,7 +143,7 @@
             <article class="pipeline-node node-capture data-node"><span class="node-step">Acquire</span><h3>Motion Capture</h3><p>Xsens MVN Link<br />人体动作采集</p></article>
             <article class="pipeline-node node-check data-node"><span class="node-step">Inspect</span><h3>Data Check</h3><p>回放、质量检查<br />数据管理</p></article>
             <article class="pipeline-node node-retarget data-node"><span class="node-step">Align</span><h3>UE5 Retarget</h3><p>Xsens Skeleton<br />→ SMPL-H</p></article>
-            <article class="pipeline-node node-processing hub-node"><span class="node-step">Shared Motion Hub</span><h3>Processing</h3><p>FBX → PKL → NPY<br />20 FPS · [T,135]</p></article>
+            <article class="pipeline-node node-processing hub-node"><span class="node-step">Standardized Motion</span><h3>Processing</h3><p>FBX → PKL → NPY<br />20 FPS · [T,135]</p></article>
             <article class="pipeline-node node-generation model-node"><span class="node-step">Model Path</span><h3>StableMoFusion</h3><p>训练与 Text-to-Motion<br />推理生成</p></article>
             <article class="pipeline-node node-evaluator eval-node"><span class="node-step">Quality Branch</span><h3>Evaluator</h3><p>仅评价生成结果<br />Match · Smooth</p></article>
             <article class="pipeline-node node-gmr robot-node"><span class="node-step">Robot Path</span><h3>GMR + HoloMotion</h3><p>接收标准或生成动作<br />Retarget · PPO Tracking</p></article>
@@ -160,12 +161,114 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="modules" aria-labelledby="modules-title">
+    <section class="section section-alt demo-section" id="demo" aria-labelledby="demo-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <div class="section-kicker">Core Modules</div>
-            <h2 class="section-title" id="modules-title">真实工程节点<br /><span>Inspect Every Stage</span></h2>
+            <div class="section-kicker">Demos</div>
+            <h2 class="section-title" id="demo-title">动作迁移与机器人执行</h2>
+          </div>
+          <p class="section-desc">
+            主视频同时呈现 Actor、Simulation 与 Unitree G1。下方三组动作将 SMPL-H 表示与真机结果对应展示，
+            用于检查动作语义、姿态迁移和控制效果。
+          </p>
+        </div>
+
+        <article class="demo-feature" data-reveal>
+          <div class="demo-feature-media">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="assets/demo/g1_actor_simulation.jpg" aria-label="Actor、Simulation 与 Unitree G1 对照演示">
+              <source src="assets/demo/g1_actor_simulation.mp4" type="video/mp4" />
+              当前浏览器不支持视频播放。
+            </video>
+          </div>
+          <div class="demo-feature-copy">
+            <div class="demo-label">Actor · Simulation · Unitree G1</div>
+            <h3>采集、仿真与真机对照</h3>
+            <p>视频在同一画面中对照人体动作、仿真机器人与真实 G1，便于观察动作意图是否被保留，以及策略在真机上的执行稳定性。</p>
+            <ol class="demo-path">
+              <li><span>01</span>Actor motion</li>
+              <li><span>02</span>Simulation tracking</li>
+              <li><span>03</span>Real-world execution</li>
+            </ol>
+          </div>
+        </article>
+
+        <div class="demo-pair-grid">
+          <article class="demo-pair" data-demo-pair data-reveal>
+            <div class="demo-pair-head">
+              <div><span>Motion 01</span><h3>Boxing</h3></div>
+              <button class="pair-play" type="button">▶ 同步播放</button>
+            </div>
+            <p class="demo-prompt">“A person executes rapid jab-cross combinations while maintaining a tight defensive guard.”</p>
+            <div class="video-compare">
+              <figure>
+                <video muted loop playsinline controls preload="metadata" poster="assets/demo/boxer_smplh.jpg" aria-label="Boxing 的 SMPL-H 动作渲染">
+                  <source src="assets/demo/boxer_smplh.mp4" type="video/mp4" />
+                </video>
+                <figcaption>SMPL-H Render</figcaption>
+              </figure>
+              <figure>
+                <video muted loop playsinline controls preload="metadata" poster="assets/demo/boxer_g1.jpg" aria-label="Boxing 的 Unitree G1 真机结果">
+                  <source src="assets/demo/boxer_g1.mp4" type="video/mp4" />
+                </video>
+                <figcaption>Unitree G1</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="demo-pair" data-demo-pair data-reveal>
+            <div class="demo-pair-head">
+              <div><span>Motion 02</span><h3>Carpenter</h3></div>
+              <button class="pair-play" type="button">▶ 同步播放</button>
+            </div>
+            <p class="demo-prompt">“A carpenter steadies a piece of wood with one hand and drives a nail with a hammer in the other.”</p>
+            <div class="video-compare">
+              <figure>
+                <video muted loop playsinline controls preload="metadata" poster="assets/demo/carpenter_smplh.jpg" aria-label="Carpenter 的 SMPL-H 动作渲染">
+                  <source src="assets/demo/carpenter_smplh.mp4" type="video/mp4" />
+                </video>
+                <figcaption>SMPL-H Render</figcaption>
+              </figure>
+              <figure>
+                <video muted loop playsinline controls preload="metadata" poster="assets/demo/carpenter_g1.jpg" aria-label="Carpenter 的 Unitree G1 真机结果">
+                  <source src="assets/demo/carpenter_g1.mp4" type="video/mp4" />
+                </video>
+                <figcaption>Unitree G1</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="demo-pair" data-demo-pair data-reveal>
+            <div class="demo-pair-head">
+              <div><span>Motion 03</span><h3>Photographer</h3></div>
+              <button class="pair-play" type="button">▶ 同步播放</button>
+            </div>
+            <p class="demo-prompt">“A photographer raises a camera, frames the subject, and takes a photo.”</p>
+            <div class="video-compare">
+              <figure>
+                <video muted loop playsinline controls preload="metadata" poster="assets/demo/photographer_smplh.jpg" aria-label="Photographer 的 SMPL-H 动作渲染">
+                  <source src="assets/demo/photographer_smplh.mp4" type="video/mp4" />
+                </video>
+                <figcaption>SMPL-H Render</figcaption>
+              </figure>
+              <figure>
+                <video muted loop playsinline controls preload="metadata" poster="assets/demo/photographer_g1.jpg" aria-label="Photographer 的 Unitree G1 真机结果">
+                  <source src="assets/demo/photographer_g1.mp4" type="video/mp4" />
+                </video>
+                <figcaption>Unitree G1</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules" aria-labelledby="modules-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="section-kicker">Implementation</div>
+            <h2 class="section-title" id="modules-title">工程模块</h2>
           </div>
           <p class="section-desc">
             真实项目素材覆盖动作采集、骨骼重定向、标准化处理、动作生成、偏好评价与机器人部署。
