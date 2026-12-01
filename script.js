@@ -89,7 +89,7 @@
       summary: '接收 Processing 标准动作或 StableMoFusion 生成结果，转换为 G1 reference，并通过闭环强化学习获得稳定控制策略。',
       sections: [
         ['Input', ['Processing 输出的标准人体动作', '或 StableMoFusion 输出的生成动作', 'SMPL-H Forward 后的人体关节姿态']],
-        ['Core Process', ['GMR 将人体动作重定向为 Unitree G1 29-DoF reference', 'HoloMotion / Isaac Lab 构建 observation、action、reward、reset 与 termination', '使用 PPO 训练 reference motion tracking policy']],
+        ['Core Process', ['GMR 将人体动作重定向为 Unitree G1 29-DoF reference', '在 Isaac Lab 中配置 PhysiMotion 跟踪环境的观测、动作、奖励、重置与终止条件', '使用 PPO 训练 reference motion tracking policy']],
         ['Output', ['可稳定跟踪多种参考动作的策略', '用于 Sim2Real 的策略模型与验证结果']],
         ['Engineering Focus', ['joint order、坐标轴与 root height 对齐', 'reference 频率与控制频率插值', 'tracking 精度与 balance 稳定性的权衡', 'friction、noise、offset 与 external push 随机化']]
       ]

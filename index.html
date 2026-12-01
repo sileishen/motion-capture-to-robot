@@ -49,8 +49,8 @@
           <div class="hero-brief-copy">
             <p class="hero-lead">
               从真实人体动作采集出发，经 <strong>UE5 Retarget</strong> 与 Processing 建立统一动作表示。
-              标准数据既可用于 <strong>StableMoFusion</strong> 训练与推理，也可直接进入
-              <strong>GMR、HoloMotion</strong> 和 <strong>Unitree G1</strong> 机器人链路。
+              标准数据既可用于 <strong>StableMoFusion</strong> 训练与推理，也可经
+              <strong>GMR</strong> 重定向，再用 <strong>PhysiMotion</strong> 训练 <strong>Unitree G1</strong> 的动作跟踪策略。
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#pipeline">查看路线分支 <span aria-hidden="true">→</span></a>
@@ -146,7 +146,7 @@
             <article class="pipeline-node node-processing hub-node"><span class="node-step">Standardized Motion</span><h3>Processing</h3><p>FBX → PKL → NPY<br />20 FPS · [T,135]</p></article>
             <article class="pipeline-node node-generation model-node"><span class="node-step">Model Path</span><h3>StableMoFusion</h3><p>训练与 Text-to-Motion<br />推理生成</p></article>
             <article class="pipeline-node node-evaluator eval-node"><span class="node-step">Quality Branch</span><h3>Evaluator</h3><p>仅评价生成结果<br />Match · Smooth</p></article>
-            <article class="pipeline-node node-gmr robot-node"><span class="node-step">Robot Path</span><h3>GMR + HoloMotion</h3><p>接收标准或生成动作<br />Retarget · PPO Tracking</p></article>
+            <article class="pipeline-node node-gmr robot-node"><span class="node-step">Robot Path</span><h3>GMR + PhysiMotion</h3><p>接收标准或生成动作<br />Retarget · PPO Tracking</p></article>
             <article class="pipeline-node node-g1 deploy-node"><span class="node-step">Deploy</span><h3>Unitree G1</h3><p>Sim2Real<br />Real-world Execution</p></article>
 
             <span class="flow-label label-model">标准数据 → 训练 / 推理</span>
@@ -369,8 +369,8 @@
             <div class="module-body">
               <div class="module-meta"><span>07 · Embodied Deployment</span><span>Simulate</span></div>
               <h3>Robot Simulation</h3>
-              <p>GMR 接收 Processing 标准动作或 StableMoFusion 生成结果，生成 G1 reference 后进入 HoloMotion / Isaac Lab。</p>
-              <div class="module-list"><span>GMR</span><span>HoloMotion</span><span>Isaac Lab</span><span>PPO</span><span>Domain Randomization</span></div>
+              <p>GMR 将标准人体动作或 StableMoFusion 生成的动作转换为 G1 参考轨迹。PhysiMotion 在 Isaac Lab 中使用这些轨迹训练跟踪策略。</p>
+              <div class="module-list"><span>GMR</span><span>PhysiMotion</span><span>Isaac Lab</span><span>PPO</span><span>Domain Randomization</span></div>
               <button class="detail-button" type="button" data-module-detail="simulation">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
