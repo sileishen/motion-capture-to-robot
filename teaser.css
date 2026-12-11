@@ -1,0 +1,144 @@
+/* Project teaser: photographs, motion renders and a text prompt from the project. */
+.teaser-sheet {
+  padding: clamp(18px, 2.6vw, 38px);
+  border-radius: 21px;
+  background: #f6f9ff;
+}
+
+.teaser-wordmark {
+  margin-bottom: clamp(20px, 3vw, 42px);
+  color: #10294e;
+  font-size: clamp(1.65rem, 3vw, 2.9rem);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.teaser-wordmark span {
+  color: #1769ce;
+}
+
+.teaser-strip {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #adc6e7 transparent;
+}
+
+.teaser-stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(9px, 1.2vw, 20px);
+  min-width: 950px;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+  counter-reset: teaser-stage;
+}
+
+.teaser-stages li {
+  min-width: 0;
+  scroll-snap-align: start;
+  counter-increment: teaser-stage;
+}
+
+.teaser-stage-name {
+  display: flex;
+  align-items: center;
+  gap: .38em;
+  margin: 0;
+  padding: .7em 0;
+  color: #132f59;
+  font-size: clamp(.89rem, 1.23vw, 1.1rem);
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+.teaser-stage-name::before {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  background: #1468d6;
+  color: white;
+  font-size: .78em;
+  content: counter(teaser-stage);
+}
+
+.teaser-stages img,
+.teaser-prompt,
+.teaser-mapping {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 15vw, 218px);
+  border-radius: 4px;
+}
+
+.teaser-stages img {
+  object-fit: cover;
+}
+
+.teaser-stages .teaser-capture {
+  object-position: center top;
+}
+
+.teaser-stages .teaser-body {
+  object-fit: contain;
+  background: white;
+}
+
+.teaser-prompt,
+.teaser-mapping {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding: clamp(12px, 1.25vw, 20px);
+  background: #e7f1ff;
+  color: #184b8a;
+}
+
+.teaser-prompt span, .teaser-mapping small {
+  font-size: .72rem;
+  font-weight: 600;
+  color: #466383;
+}
+
+.teaser-prompt blockquote {
+  margin: .5em 0 0;
+  font: 500 clamp(1.02rem, 1.45vw, 1.34rem)/1.35 Georgia, serif;
+}
+
+.teaser-mapping {
+  align-items: center;
+  gap: .5em;
+  border: 1px solid #cedff0;
+  background: #fafdff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.teaser-mapping i {
+  color: #1769ce;
+  font-size: 1.3rem;
+  line-height: 1;
+  font-style: normal;
+}
+
+.teaser-stages p {
+  margin: .7em 0 0;
+  color: #355577;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  .teaser-sheet {
+    border-radius: 14px;
+  }
+
+  .teaser-strip {
+    margin-right: -14px;
+  }
+}

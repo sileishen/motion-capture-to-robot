@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="RoleMotion 项目记录。查看 Xsens 动捕与文本生成的动作如何迁移到宇树 G1，以及 CYAN 双摄视觉动捕驱动 G1 实时遥操作的现场演示。" />
-  <title>RoleMotion · 人体动作与机器人执行</title>
+  <meta name="description" content="RoleMotion 人体动作与机器人项目。展示 Xsens 与 CYAN 动作采集、文本生成、运动重定向，以及宇树 G1 的离线跟踪与实时遥操作。" />
+  <title>RoleMotion | Motion Intelligence Pipeline</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="teaser.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要内容</a>
@@ -15,15 +16,15 @@
     <div class="container nav-inner">
       <a class="brand" href="#home" aria-label="RoleMotion 首页">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-copy">RoleMotion</span>
+        <span class="brand-copy">RoleMotion<small>Motion Intelligence</small></span>
       </a>
 
       <nav class="nav-menu" aria-label="主导航">
-        <a class="active" href="#home">首页</a>
-        <a href="#overview">系统组成</a>
-        <a href="#pipeline">技术路线</a>
-        <a href="#demo">演示</a>
-        <a href="#modules">工程模块</a>
+        <a class="active" href="#home">首页 Home</a>
+        <a href="#overview">概览 Overview</a>
+        <a href="#pipeline">路线 Dataflow</a>
+        <a href="#demo">演示 Demo</a>
+        <a href="#modules">模块 Modules</a>
       </nav>
 
       <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">
@@ -35,28 +36,79 @@
   <main id="main">
     <section class="hero hero-poster" id="home" aria-labelledby="hero-title">
       <div class="container">
+        <figure class="pipeline-poster project-teaser" data-reveal aria-label="RoleMotion 项目流程图">
+          <div class="teaser-sheet">
+            <div class="teaser-wordmark" aria-hidden="true">Role<span>Motion</span></div>
+            <div class="teaser-strip" tabindex="0" role="region" aria-label="从动作采集到真机执行的六个环节，可横向浏览">
+              <ol class="teaser-stages">
+                <li>
+                  <strong class="teaser-stage-name" lang="en">Capture</strong>
+                  <img class="teaser-capture" src="assets/actor_capture.png" alt="演员穿戴 Xsens 动捕服采集动作" />
+                  <p>Xsens / CYAN</p>
+                </li>
+                <li>
+                  <strong class="teaser-stage-name" lang="en">Body Motion</strong>
+                  <img class="teaser-body" src="assets/smpl_render.png" alt="项目使用的蓝色人体模型抬起一侧手臂" />
+                  <p>SMPL-H 人体表示</p>
+                </li>
+                <li>
+                  <strong class="teaser-stage-name" lang="en">Text-to-Motion</strong>
+                  <div class="teaser-prompt">
+                    <span>文本输入示例</span>
+                    <blockquote lang="en">“A person steps forward and waves naturally.”</blockquote>
+                  </div>
+                  <p>StableMoFusion</p>
+                </li>
+                <li>
+                  <strong class="teaser-stage-name" lang="en">Retarget</strong>
+                  <div class="teaser-mapping">
+                    <span>SMPL-H</span>
+                    <i aria-hidden="true">↓</i>
+                    <span>G1 <small>29 DoF</small></span>
+                  </div>
+                  <p>GMR 运动重定向</p>
+                </li>
+                <li>
+                  <strong class="teaser-stage-name" lang="en">Simulation</strong>
+                  <img src="assets/simulation.png" alt="仿真中的 G1 在方格地面上跟踪动作" />
+                  <p>PhysiMotion 跟踪仿真</p>
+                </li>
+                <li>
+                  <strong class="teaser-stage-name" lang="en">Robot</strong>
+                  <img src="assets/demo/photographer_g1.jpg" alt="现场的宇树 G1 抬起手臂模拟拍照" />
+                  <p>Unitree G1 真机</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </figure>
+
         <div class="hero-brief" data-reveal>
           <div>
+            <div class="eyebrow">RoleMotion · Motion Intelligence Pipeline</div>
             <h1 id="hero-title">从人体动作<br /><span>到机器人执行</span></h1>
           </div>
           <div class="hero-brief-copy">
             <p class="hero-lead">
-              宇树 G1 的参考动作可以来自一段 Xsens 动捕记录，也可以由一句文字生成。
-              现场遥操作则使用 <strong>CYAN 双摄视觉动捕</strong>，让 G1 跟随镜头前的操作者。
+              从真实人体动作采集出发，经 <strong>UE5 Retarget</strong> 与 Processing 建立统一动作表示。
+              标准数据既可用于 <strong>StableMoFusion</strong> 训练与推理，也可经
+              <strong>GMR</strong> 重定向，再用 <strong>PhysiMotion</strong> 训练 <strong>Unitree G1</strong> 的动作跟踪策略。
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#cyan-demo">观看 CYAN 遥操作 <span aria-hidden="true">→</span></a>
-              <a class="button button-secondary" href="#pipeline">查看技术路线</a>
+              <a class="button button-primary" href="#pipeline">查看路线分支 <span aria-hidden="true">→</span></a>
+              <a class="button button-secondary" href="#demo">查看动作演示</a>
             </div>
           </div>
         </div>
 
-        <figure class="pipeline-poster" data-reveal>
-          <div class="poster-scroll">
-            <img src="assets/teaser.png" alt="从演员动捕、人体动作表示和文本生成，到机器人重定向、仿真与真机执行的离线流程" />
-          </div>
-          <figcaption>Xsens 采集、文本生成与离线动作跟踪</figcaption>
-        </figure>
+        <div class="hero-tags" data-reveal aria-label="项目关键词">
+          <span>Motion Capture</span>
+          <span>SMPL-H</span>
+          <span>20 FPS · 135D</span>
+          <span>Text-to-Motion</span>
+          <span>Human Preference</span>
+          <span>Sim2Real</span>
+        </div>
       </div>
     </section>
 
@@ -64,29 +116,35 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
+            <div class="section-kicker">System Overview</div>
             <h2 class="section-title" id="overview-title">系统组成</h2>
           </div>
           <p class="section-desc">
-            Xsens 记录的动作可整理成训练数据，文本描述可生成新的动作序列。CYAN 提供另一种输入，直接采集操作者当前的姿态。
+            整体系统以统一动作表示为共享接口，但并非单一线性流程：Processing 后的数据可进入
+            生成模型，也可绕过生成与评价模块，直接进入机器人重定向与控制链路。
           </p>
         </div>
 
         <div class="layer-grid">
           <article class="layer-card" data-reveal>
-            <h3>动作采集</h3>
-            <p>Xsens 记录演员的动作。经过回放检查，在 UE5 中把骨架转换为 SMPL-H。</p>
+            <span class="layer-index">L01</span>
+            <h3>Data Foundation</h3>
+            <p>Xsens 惯性动捕和 CYAN 双摄视觉动捕均可录制动作。CYAN 也能向机器人提供实时姿态流。</p>
           </article>
           <article class="layer-card" data-reveal>
-            <h3>生成与评估</h3>
-            <p>StableMoFusion 根据文本生成动作。评估器分别给出语义匹配度和动作流畅度。</p>
+            <span class="layer-index">L02</span>
+            <h3>Motion Intelligence</h3>
+            <p>统一 20 FPS / 135D 表示，同时服务 StableMoFusion 与 GMR 两条下游路线。</p>
           </article>
           <article class="layer-card" data-reveal>
-            <h3>离线动作跟踪</h3>
-            <p>GMR 将采集或生成的动作转为 G1 参考轨迹，供 PhysiMotion 在仿真中训练跟踪策略。</p>
+            <span class="layer-index">L03</span>
+            <h3>Human-aligned Evaluation</h3>
+            <p>Evaluator 跟随 StableMoFusion，对推理结果的 Match 与 Smooth 质量进行评价。</p>
           </article>
           <article class="layer-card" data-reveal>
-            <h3>实时遥操作</h3>
-            <p>CYAN 从双摄画面估计人体姿态。实时重定向随操作者的动作更新 G1 的跟踪参考。</p>
+            <span class="layer-index">L04</span>
+            <h3>Embodied Deployment</h3>
+            <p>GMR 可接收 Processing 数据或 StableMoFusion 结果，再进入仿真训练与 G1 部署。</p>
           </article>
         </div>
       </div>
@@ -96,10 +154,11 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
+            <div class="section-kicker">Motion Dataflow</div>
             <h2 class="section-title" id="pipeline-title">数据流与任务分支</h2>
           </div>
           <p class="section-desc">
-            离线路线从动作文件出发，可分别用于生成、评估或机器人跟踪。实时路线从 CYAN 摄像头画面出发，在操作者运动时持续更新参考姿态。
+            动作采集支持 Xsens 和 CYAN。Xsens 录制经骨架转换与标准化后用于生成或跟踪；CYAN 既可独立录制并保存动作，也可向 G1 发送实时动作流。
           </p>
         </div>
 
@@ -113,6 +172,8 @@
                 <marker id="arrow-robot" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z"></path></marker>
               </defs>
               <path class="flow-line data" d="M160 360 H180"></path>
+              <path class="flow-line data" d="M80 280 V230"></path>
+              <path class="flow-line robot" d="M80 256 H250 Q260 256 260 246 V230"></path>
               <path class="flow-line data" d="M340 360 H360"></path>
               <path class="flow-line data" d="M520 360 H540"></path>
               <path class="flow-line model" d="M620 280 C620 190 660 135 725 135"></path>
@@ -122,8 +183,10 @@
               <path class="flow-line robot" d="M940 360 H1000"></path>
             </svg>
 
-            <article class="pipeline-node node-capture data-node"><span class="node-step">Acquire</span><h3>Motion Capture</h3><p>Xsens MVN Link<br />人体动作采集</p></article>
-            <article class="pipeline-node node-check data-node"><span class="node-step">Inspect</span><h3>Data Check</h3><p>回放、质量检查<br />数据管理</p></article>
+            <article class="pipeline-node node-capture data-node"><span class="node-step">Acquire</span><h3>Motion Capture</h3><p>Xsens 惯性动捕<br />CYAN 双摄视觉动捕</p></article>
+            <article class="pipeline-node node-record data-node"><span class="node-step">Record</span><h3>录制与保存</h3><p>Xsens / CYAN<br />人体动作序列</p></article>
+            <article class="pipeline-node node-live robot-node"><span class="node-step">CYAN · Stream</span><h3>实时遥操作</h3><p>实时骨架 → UMR<br />G1 全身跟随</p></article>
+            <article class="pipeline-node node-check data-node"><span class="node-step">Xsens · Inspect</span><h3>Data Check</h3><p>动捕回放与质量检查<br />数据管理</p></article>
             <article class="pipeline-node node-retarget data-node"><span class="node-step">Align</span><h3>UE5 Retarget</h3><p>Xsens Skeleton<br />→ SMPL-H</p></article>
             <article class="pipeline-node node-processing hub-node"><span class="node-step">Standardized Motion</span><h3>Processing</h3><p>FBX → PKL → NPY<br />20 FPS · [T,135]</p></article>
             <article class="pipeline-node node-generation model-node"><span class="node-step">Model Path</span><h3>StableMoFusion</h3><p>训练与 Text-to-Motion<br />推理生成</p></article>
@@ -132,24 +195,12 @@
             <article class="pipeline-node node-g1 deploy-node"><span class="node-step">Deploy</span><h3>Unitree G1</h3><p>Sim2Real<br />Real-world Execution</p></article>
 
             <span class="flow-label label-model">标准数据 → 训练 / 推理</span>
-            <span class="flow-label label-direct">标准数据 → 直接重定向</span>
             <span class="flow-label label-generated">生成结果 → GMR</span>
           </div>
           <div class="pipeline-route-notes">
             <div><strong>Model & Evaluation</strong><span>Processing → StableMoFusion → Evaluator</span></div>
             <div><strong>Embodied Deployment</strong><span>Processing / StableMoFusion → GMR → Simulation → Unitree G1</span></div>
           </div>
-        </div>
-        <div class="teleop-route" data-reveal>
-          <div class="teleop-route-head">
-            <h3>实时遥操作</h3>
-            <a href="#cyan-demo">观看现场演示 <span aria-hidden="true">→</span></a>
-          </div>
-          <ol>
-            <li><strong>CYAN 双摄动捕</strong><span>从两个视角捕捉操作者的动作</span></li>
-            <li><strong>UMR 实时重定向</strong><span>将 UE 输出的 SMPL-H 骨架转为 G1 参考姿态</span></li>
-            <li><strong>G1 全身跟踪</strong><span>机器人跟随持续更新的参考动作</span></li>
-          </ol>
         </div>
       </div>
     </section>
@@ -158,14 +209,12 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
+            <div class="section-kicker">Demos</div>
             <h2 class="section-title" id="demo-title">现场演示与动作对照</h2>
           </div>
-          <p class="section-desc">
-            先看 CYAN 实时遥操作，再对照离线路线中的人体、仿真和真机画面。
-          </p>
         </div>
 
-        <article class="demo-feature cyan-feature" id="cyan-demo" data-reveal aria-labelledby="cyan-demo-title">
+        <article class="demo-feature" id="cyan-demo" aria-labelledby="cyan-demo-title" data-reveal>
           <div class="demo-feature-media">
             <video controls playsinline preload="none" poster="assets/demo/cyan_g1_teleop.jpg" aria-labelledby="cyan-demo-title">
               <source src="assets/demo/cyan_g1_teleop.mp4" type="video/mp4" />
@@ -174,8 +223,8 @@
           </div>
           <div class="demo-feature-copy">
             <div class="demo-label">现场录像 · 38 秒</div>
-            <h3 id="cyan-demo-title">CYAN 遥操作《中国功夫》</h3>
-            <p>同框画面记录了操作者和 G1 各自的动作。镜头随后切到机器人近景，可以看清它的上身和手臂如何跟随。</p>
+            <h3 id="cyan-demo-title">CYAN 遥操作<wbr /><span class="demo-work">《中国功夫》</span></h3>
+            <p>双摄视觉动捕 / Unitree G1</p>
           </div>
         </article>
 
@@ -189,19 +238,13 @@
           <div class="demo-feature-copy">
             <div class="demo-label">Actor · Simulation · Unitree G1</div>
             <h3>采集、仿真与真机对照</h3>
-            <p>视频在同一画面中对照人体动作、仿真机器人与真实 G1，便于观察动作意图是否被保留，以及策略在真机上的执行稳定性。</p>
-            <ol class="demo-path">
-              <li><span>01</span>Actor motion</li>
-              <li><span>02</span>Simulation tracking</li>
-              <li><span>03</span>Real-world execution</li>
-            </ol>
           </div>
         </article>
 
         <div class="demo-pair-grid">
           <article class="demo-pair" data-demo-pair data-reveal>
             <div class="demo-pair-head">
-              <div><h3>Boxing</h3></div>
+              <div><span>Motion 01</span><h3>Boxing</h3></div>
               <button class="pair-play" type="button">▶ 同步播放</button>
             </div>
             <p class="demo-prompt">“A person executes rapid jab-cross combinations while maintaining a tight defensive guard.”</p>
@@ -223,7 +266,7 @@
 
           <article class="demo-pair" data-demo-pair data-reveal>
             <div class="demo-pair-head">
-              <div><h3>Carpenter</h3></div>
+              <div><span>Motion 02</span><h3>Carpenter</h3></div>
               <button class="pair-play" type="button">▶ 同步播放</button>
             </div>
             <p class="demo-prompt">“A carpenter steadies a piece of wood with one hand and drives a nail with a hammer in the other.”</p>
@@ -245,7 +288,7 @@
 
           <article class="demo-pair" data-demo-pair data-reveal>
             <div class="demo-pair-head">
-              <div><h3>Photographer</h3></div>
+              <div><span>Motion 03</span><h3>Photographer</h3></div>
               <button class="pair-play" type="button">▶ 同步播放</button>
             </div>
             <p class="demo-prompt">“A photographer raises a camera, frames the subject, and takes a photo.”</p>
@@ -272,10 +315,12 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
+            <div class="section-kicker">Implementation</div>
             <h2 class="section-title" id="modules-title">工程模块</h2>
           </div>
           <p class="section-desc">
-            选取一个模块，可查看它使用的数据、处理步骤和输出格式。
+            真实项目素材覆盖动作采集、骨骼重定向、标准化处理、动作生成、偏好评价与机器人部署。
+            卡片按工程模块陈列，不代表唯一执行顺序；Processing 与 StableMoFusion 均可为 GMR 提供 motion input。
           </p>
         </div>
 
@@ -286,10 +331,11 @@
               <button class="media-button" type="button" data-lightbox="assets/actor_capture.png" aria-label="放大查看动作采集图片">↗</button>
             </div>
             <div class="module-body">
-              <h3>Xsens 动作采集</h3>
-              <p>围绕场景、角色与代表性行为开展任务驱动式采集，保留编号管理、重采与质量追踪信息。</p>
-              <div class="module-list"><span>Xsens MVN Link</span><span>Multi-scene</span><span>Quality Control</span></div>
-              <button class="detail-button" type="button" data-module-detail="capture">技术详情 <span aria-hidden="true">→</span></button>
+              <div class="module-meta"><span>01 · Data Foundation</span><span>Capture</span></div>
+              <h3>动作采集 Motion Capture</h3>
+              <p>Xsens 和 CYAN 均可录制人体动作。CYAN 的实时姿态流还可用于 G1 遥操作。</p>
+              <div class="module-list"><span>Xsens MVN Link</span><span>CYAN</span></div>
+              <button class="detail-button" type="button" data-module-detail="capture">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -299,10 +345,11 @@
               <button class="media-button" type="button" data-lightbox="assets/xsens_check.png" aria-label="放大查看 Xsens 检查图片">↗</button>
             </div>
             <div class="module-body">
-              <h3>动捕回放与检查</h3>
+              <div class="module-meta"><span>02 · Data Foundation</span><span>Check</span></div>
+              <h3>回放与检查 Data Check</h3>
               <p>在进入重定向前核验动作语义、连续性与整体质量，为批量处理提供稳定输入。</p>
               <div class="module-list"><span>Playback</span><span>Batch Review</span><span>Traceable Data</span></div>
-              <button class="detail-button" type="button" data-module-detail="data-check">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="data-check">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -312,10 +359,11 @@
               <button class="media-button" type="button" data-lightbox="assets/ue_retarget.png" aria-label="放大查看 UE5 Retarget 图片">↗</button>
             </div>
             <div class="module-body">
-              <h3>UE5 骨架重定向</h3>
+              <div class="module-meta"><span>03 · Data Foundation</span><span>Retarget</span></div>
+              <h3>UE5 重定向 UE5 Retarget</h3>
               <p>通过 Source / Target IK Rig、Chain Mapping 与 Retarget Pose，将 Xsens Skeleton 转换到 SMPL-H；完成检查后使用 Export 或 Bulk Export 输出 FBX。</p>
               <div class="module-list"><span>IK Rig</span><span>IK Retargeter</span><span>SMPL-H</span><span>Export / Bulk Export</span></div>
-              <button class="detail-button" type="button" data-module-detail="ue5-retarget">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="ue5-retarget">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -325,9 +373,10 @@
               <div class="process-spec">20 FPS · root translation + 22 joints × Rot6D · [T,135]</div>
             </div>
             <div class="module-body">
-              <h3>动作标准化</h3>
+              <div class="module-meta"><span>04 · Motion Intelligence</span><span>Process</span></div>
+              <h3>Data Processing</h3>
               <p>PKL 作为可检查的中间表示；标准化 NPY 可分别进入 StableMoFusion 或直接进入 GMR。</p>
-              <button class="detail-button" type="button" data-module-detail="processing">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="processing">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -337,10 +386,11 @@
               <button class="media-button" type="button" data-lightbox="assets/smpl_render.png" aria-label="放大查看 SMPL 动作表示">↗</button>
             </div>
             <div class="module-body">
+              <div class="module-meta"><span>05 · Motion Intelligence</span><span>Generate</span></div>
               <h3>StableMoFusion</h3>
               <p>以自然语言文本为输入，生成与 GT 共用统一接口的动作，可送往 Evaluator 或 GMR。</p>
               <div class="module-list"><span>Text Prompt</span><span>Batch Inference</span><span>Motion Output</span></div>
-              <button class="detail-button" type="button" data-module-detail="generation">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="generation">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -352,9 +402,10 @@
               <div class="mock-row"><span>Motion Smoothness</span><span class="mock-score">0.87</span></div>
             </div>
             <div class="module-body">
-              <h3>动作偏好评估</h3>
+              <div class="module-meta"><span>06 · Evaluation</span><span>Rank</span></div>
+              <h3>Preference Evaluator</h3>
               <p>以 Match 与 Smooth 两个维度建模生成质量，增强自动评价与人工感知的一致性。</p>
-              <button class="detail-button" type="button" data-module-detail="evaluator">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="evaluator">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -364,10 +415,11 @@
               <button class="media-button" type="button" data-lightbox="assets/simulation.png" aria-label="放大查看机器人仿真图片">↗</button>
             </div>
             <div class="module-body">
-              <h3>G1 跟踪策略训练</h3>
+              <div class="module-meta"><span>07 · Embodied Deployment</span><span>Simulate</span></div>
+              <h3>Robot Simulation</h3>
               <p>GMR 将标准人体动作或 StableMoFusion 生成的动作转换为 G1 参考轨迹。PhysiMotion 在 Isaac Lab 中使用这些轨迹训练跟踪策略。</p>
               <div class="module-list"><span>GMR</span><span>PhysiMotion</span><span>Isaac Lab</span><span>PPO</span><span>Domain Randomization</span></div>
-              <button class="detail-button" type="button" data-module-detail="simulation">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="simulation">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
 
@@ -377,10 +429,11 @@
               <button class="media-button" type="button" data-lightbox="assets/robot_real.png" aria-label="放大查看 Unitree G1 真机图片">↗</button>
             </div>
             <div class="module-body">
-              <h3>G1 真机部署</h3>
+              <div class="module-meta"><span>08 · Embodied Deployment</span><span>Deploy</span></div>
+              <h3>Unitree G1 Deployment</h3>
               <p>将策略导出并接入 ROS2 / Unitree SDK，通过 PD Control 完成从仿真到真机的渐进式验证。</p>
               <div class="module-list"><span>ONNX</span><span>ROS2</span><span>Unitree SDK</span><span>PD Control</span><span>Sim2Real</span></div>
-              <button class="detail-button" type="button" data-module-detail="deployment">技术详情 <span aria-hidden="true">→</span></button>
+              <button class="detail-button" type="button" data-module-detail="deployment">Technical Details <span aria-hidden="true">→</span></button>
             </div>
           </article>
         </div>
@@ -393,7 +446,7 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-brand">RoleMotion</div>
-        <div class="footer-copy">人体动作采集、生成与宇树 G1 全身跟踪</div>
+        <div class="footer-copy">Capture → Processing · Processing / StableMoFusion → GMR → Simulation → Unitree G1</div>
       </div>
       <div class="footer-meta">Project Overview · 2026</div>
     </div>

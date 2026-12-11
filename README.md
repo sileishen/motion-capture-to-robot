@@ -2,7 +2,7 @@
 
 RoleMotion Pipeline 项目主页，展示从 data acquisition 到 Unitree G1 deployment 的完整工程路线。Processing 输出可进入 StableMoFusion 训练与推理，也可直接进入 GMR；生成动作还可分别进入 Evaluator 与机器人链路。
 
-实时遥操作使用 CYAN 双摄视觉动捕作为输入，经人体骨架重定向后驱动 G1。主页演示区提供《中国功夫》现场剪辑。
+动作采集支持 Xsens 惯性动捕和 CYAN 双摄视觉动捕，两者均可录制并保存人体动作。CYAN 还可将实时姿态流经 UE 骨架映射和 UMR 重定向送往 G1。主页演示区提供《中国功夫》现场剪辑。
 
 在线访问：<https://sileishen.github.io/motion-capture-to-robot/>
 

@@ -20,34 +20,34 @@
     capture: {
       kicker: '01 · Data Foundation',
       title: '动作采集 Motion Capture',
-      summary: '以场景、角色和代表性行为为组织单元，建立可追溯的人体动作数据入口。',
+      summary: 'Xsens 惯性动捕和 CYAN 双摄视觉动捕均可录制并保存人体动作。CYAN 还可将当前姿态实时送往 G1 遥操作分支。',
       sections: [
-        ['Input', ['动作策划、角色设定与采集任务清单', 'Xsens MVN Link 惯性动作捕捉系统']],
-        ['Core Process', ['设备校准与实时骨骼预览', '按场景和行为执行多批次采集', '记录动作编号、批次和重采状态']],
-        ['Output', ['经过初检的 Xsens 动作资产', '与任务语义对应的数据台账']],
-        ['Engineering Focus', ['动作语义完整性', '传感器稳定性与连续性', '异常样本回溯和重采机制']]
+        ['Input', ['Xsens MVN Link 穿戴式惯性传感器', 'CYAN 双摄像头画面']],
+        ['Core Process', ['Xsens 在 MVN 中采集演员动作，并按任务编号归档', 'CYAN 从两个视角估计姿态，经 UE 输出人体骨架']],
+        ['Output', ['Xsens 或 CYAN 的动作记录，可保存供回放', 'CYAN 的实时姿态流，可作为 G1 遥操作输入']],
+        ['Engineering Focus', ['Xsens 记录与采集任务对应的编号和批次', 'CYAN 单独录制时保存人体动作及时间戳，无需连接机器人']]
       ]
     },
     'data-check': {
       kicker: '02 · Data Foundation',
       title: '回放与检查 Data Check',
-      summary: '在进入 UE5 前完成动作级质量检查，避免异常数据沿 Pipeline 向后传播。',
+      summary: 'Xsens 在 MVN 中回放采集文件。CYAN 可检查已保存的人体骨架、时间戳与输入状态。',
       sections: [
-        ['Input', ['完成采集的动作批次', '动作任务与编号记录']],
-        ['Core Process', ['在 MVN 中回放骨骼动作', '核验动作语义、时序连续性和 root trajectory', '标记异常片段并关联原始批次']],
-        ['Output', ['可进入 Retarget 的有效动作集合', '重采、保留与排除结果']],
-        ['Engineering Focus', ['穿模或骨骼漂移', '动作起止段完整性', '批次命名和数据可追溯性']]
+        ['Input', ['Xsens 采集文件与任务编号', 'CYAN 人体动作记录与输入状态']],
+        ['Core Process', ['Xsens 回放中核对动作内容和骨架轨迹', 'CYAN 录制中核对有效姿态帧和时间连续性']],
+        ['Output', ['保留的动作记录', '需复核或重采的片段']],
+        ['Engineering Focus', ['动作起止是否完整', '骨架漂移、姿态中断与异常时间段']]
       ]
     },
     'ue5-retarget': {
       kicker: '03 · Data Foundation',
       title: 'UE5 重定向 UE5 Retarget',
-      summary: '将 Xsens Skeleton 统一转换为 SMPL-H Skeleton，为后续 Python 数据处理建立稳定入口。',
+      summary: 'Xsens 录制文件通过 UE5 重定向为 SMPL-H 动画。CYAN 通过 UE 插件映射到 SMPL-H 骨架，可连续输出姿态。',
       sections: [
-        ['Input', ['通过质量检查的 Xsens FBX', 'Xsens Source Skeleton 与 SMPL-H Target Skeleton']],
-        ['Core Process', ['配置 Source / Target IK Rig', '建立 Retarget Chain Mapping', '调整 Retarget Pose 并在 Asset Browser 中预览']],
-        ['Output', ['重定向后的 Animation Sequence', '通过 Export / Bulk Export 输出的 SMPL-H FBX']],
-        ['Engineering Focus', ['T-Pose 和骨架朝向对齐', 'spine、shoulder 与 limb chain 映射', 'root motion 与尺度一致性']]
+        ['Input', ['Xsens 路线读取通过检查的 FBX', 'CYAN 路线接收当前人体姿态']],
+        ['Core Process', ['Xsens 路线配置源骨架、目标骨架与关节链映射', 'CYAN 路线通过 UE 插件取得映射后的人体骨架']],
+        ['Output', ['Xsens 路线导出 SMPL-H 动画文件', 'CYAN 路线可保存骨架记录，也可向实时重定向模块发送姿态']],
+        ['Engineering Focus', ['骨架朝向和关节映射', '根部运动与尺度一致性']]
       ]
     },
     processing: {
